@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Knowledge Navigator</title>
+    <meta name="api-base-url" content="{{ api_base_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="bg-orb orb-one"></div>
+        <div class="bg-orb orb-two"></div>
+        <div class="grid-glow"></div>
+
+        <main class="app-frame">
+            <section class="hero-panel">
+                <div class="eyebrow">Smart Knowledge Navigator</div>
+                <h1>Turn charts, graphs, plans, and documents into an answer-ready visual workspace.</h1>
+                <p class="hero-copy">
+                    Upload pie charts, graphs, dashboards, floor plans, maps, or supporting documents, then ask
+                    for trends, comparisons, directions, or source visuals. The assistant can use extracted text
+                    and the image itself to explain what it sees with source-backed answers.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">Visual</span>
+                        <span class="stat-label">Chart and image reasoning</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">Analytical</span>
+                        <span class="stat-label">Trends, values, comparisons</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">Traceable</span>
+                        <span class="stat-label">Cited answers and returned visuals</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="workspace-shell">
+                <aside class="chat-sidebar">
+                    <div class="sidebar-header">
+                        <div>
+                            <p class="section-kicker">Saved chats</p>
+                            <h2>Pick up where you left off</h2>
+                        </div>
+                        <button id="newChatButton" class="secondary-button" type="button">New Chat</button>
+                    </div>
+                    <p class="sidebar-copy">
+                        Chats save automatically for this browser so you can reopen the app and continue later.
+                    </p>
+                    <div class="chat-list" id="chatList" aria-label="Saved chats"></div>
+                </aside>
+
+                <section class="workspace-card">
+                    <div class="workspace-header">
+                        <div>
+                            <p class="section-kicker">Knowledge workspace</p>
+                            <h2>Ask across documents, charts, dashboards, maps, and plans</h2>
+                        </div>
+                        <span class="status-pill" id="statusPill">Waiting for upload</span>
+                    </div>
+
+                    <div class="workspace-grid">
+                        <div class="panel upload-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <p class="panel-kicker">Step 1</p>
+                                    <h3>1. Upload source files</h3>
+                                    <p>Select one or more charts, graphs, plans, maps, screenshots, or documents to prepare them together.</p>
+                                </div>
+                                <button id="uploadButton" type="button">Index Files</button>
+                            </div>
+
+                            <label class="upload-dropzone" for="fileInput">
+                                <input type="file" id="fileInput" accept=".pdf,.html,.htm,.zip,.png,.jpg,.jpeg,.webp,.gif,.bmp" multiple>
+                                <span class="upload-icon">+</span>
+                                <span class="upload-title">Choose one or more visuals or documents</span>
+                                <span class="upload-subtitle">PDF, HTML, HTM, ZIP, PNG, JPG, JPEG, WEBP, GIF, or BMP</span>
+                            </label>
+
+                            <div class="mode-card">
+                                <div class="mode-copy">
+                                    <span class="mode-badge">Mode</span>
+                                    <div>
+                                        <label class="mode-toggle" for="webSearchOnly">
+                                            <input type="checkbox" id="webSearchOnly">
+                                            <span>Web search only</span>
+                                        </label>
+                                        <p class="mode-toggle-copy">
+                                            When enabled, answers come from live web search only and uploaded files are ignored.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="file-meta" id="fileMeta">No file selected yet.</div>
+                        </div>
+
+                        <div class="panel query-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <p class="panel-kicker">Step 2</p>
+                                    <h3>2. Ask your question</h3>
+                                    <p>Ask follow-up questions, revisit saved answers, or continue an older analysis thread.</p>
+                                </div>
+                            </div>
+
+                            <label class="input-label" for="question">Question</label>
+                            <textarea id="question" placeholder="Example: What does this pie chart show, and can you return the image?"></textarea>
+
+                            <div class="action-row">
+                                <button id="askButton" type="button">Ask Knowledge Base</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel response-panel">
+                        <div class="panel-header">
+                            <div>
+                                <p class="panel-kicker">Step 3</p>
+                                <h3>3. Continue the conversation</h3>
+                                <p>Saved questions and answers stay with each chat so you can reopen and keep going.</p>
+                            </div>
+                        </div>
+
+                        <div class="response-highlights">
+                            <div class="response-chip">Answers cite their sources</div>
+                            <div class="response-chip">Returned visuals open full-size</div>
+                            <div class="response-chip">Chats stay available on reload</div>
+                        </div>
+
+                        <div class="answer-card conversation-card">
+                            <div class="answer-label">Conversation</div>
+                            <div class="conversation-empty" id="conversationEmpty">
+                                This chat is empty. Upload files or ask a web question to start a saved thread.
+                            </div>
+                            <div class="conversation-thread" id="conversationThread"></div>
+                        </div>
+
+                        <div class="answer-card">
+                            <div class="answer-label">Latest Reply</div>
+                            <p id="answer">Latest assistant answer will appear here after you ask a question.</p>
+                        </div>
+
+                        <div class="helper-note" id="reply">
+                            Upload a chart, graph, image, plan, or document and ask a question to begin.
+                        </div>
+
+                        <div class="sources-panel" id="sourcesPanel" hidden>
+                            <div class="answer-label">Latest Sources</div>
+                            <div id="sourcesList" class="sources-list"></div>
+                        </div>
+
+                        <div class="sources-panel returned-charts-panel" id="returnedChartsPanel" hidden>
+                            <div class="answer-label">Latest Returned Charts</div>
+                            <div id="returnedChartsList" class="returned-charts-grid"></div>
+                        </div>
+
+                        <div class="sources-panel returned-visuals-panel" id="returnedVisualsPanel" hidden>
+                            <div class="answer-label">Latest Returned Visuals</div>
+                            <div id="returnedVisualsList" class="returned-visuals-grid"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('frontend_script') }}?v={{ asset_version }}"></script>
+</body>
+</html>

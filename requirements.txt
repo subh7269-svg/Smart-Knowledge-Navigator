@@ -1,0 +1,5 @@
+pypdf
+beautifulsoup4
+google-genai
+flask
+scikit-learn
